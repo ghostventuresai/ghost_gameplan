@@ -15,18 +15,22 @@
       :disabled="sessionUser.name != author.name"
       @input="handleTitleInput"
     />
-    <TextEditorContent :editor="editor" />
+    <EditorContent :editor="editor" :class="editorClass" />
   </div>
 </template>
 
 <script setup lang="ts">
 import { onMounted, nextTick, useTemplateRef } from 'vue'
-import { ErrorMessage, TextEditorContent } from 'frappe-ui'
+import { ErrorMessage } from 'frappe-ui'
+import { EditorContent } from 'frappe-ui/editor'
 import { useNewDiscussionContext } from './useNewDiscussion'
 import type { TextEditorInstance } from './types'
 
 interface Props {
   editor: TextEditorInstance['editor']
+  // Editor-content classes (e.g. `prose-v3`) forwarded from the GPEditor
+  // `#editor` slot scope — the renderless <TextEditor> applies no classes itself.
+  editorClass?: unknown
 }
 
 defineProps<Props>()
